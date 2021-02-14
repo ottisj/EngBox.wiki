@@ -10,7 +10,7 @@ Use EngBox control as other User Controls in WPF. Tried to comment every functio
 
 <h1>Example</h1>
 An easy example lying in volume of cylinder calculation and report generation is attached
-!EngBoxControlUsage.PNG(Usage)!
+!https://github.com/ottisj/EngBox/blob/master/EngBoxControlUsage.PNG(Usage)!
 
 
 <h1>Code snippet</h1>
