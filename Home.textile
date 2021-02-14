@@ -1,0 +1,63 @@
+<h1>Introduction</h1>
+As I am a chemical engineer, my programs usually deal with somehow inputing or reading physical values (like length, volume, density etc.). Trying to develop a general WPF control for these purposes which
+* Allows user to input only valid numbers, visually alert the value is not correct
+* Allows user to easy switch the value to the corresponding units
+* Constrain input in LL and HH limits, if necessary. Again, visually alert
+* Allows user to "model" the situation by using mouse scroll to quickly change the value up and down
+
+<h1>Usage</h1>
+Use EngBox control as other User Controls in WPF. Tried to comment every function, property or event
+
+<h1>Example</h1>
+An easy example lying in volume of cylinder calculation and report generation is attached
+
+
+
+<h1>Code snippet</h1>
+<h2>XAML definition of control</h2>
+<pre><code>
+<StackPanel Orientation="Horizontal">
+     <TextBlock Text="Diameter" Style="{StaticResource engLabelStyle}"/>
+     <eng:EngBoxControl x:Name="engDiameter" Style="{StaticResource engInputStyle}" 
+                        UnitType="Length" IsZeroAllowed="True" CurrentValue="1"/>
+</code></pre>
+
+Defining that
+* It is a Length measurement
+* The  SI value may be zero(0)
+
+<h2>Unit list definition (C#)</h2>
+<pre><code>
+public class LengthUnitManager
+    {
+       /// <summary>
+       /// Contains definition of length units. First item is always SI value. 
+      /// </summary>
+        public ObservableCollection<EngBox.UnitProperties> LengthUnits { get; set;}
+        public LengthUnitManager()
+        {
+           LengthUnits = new ObservableCollection<EngBox.UnitProperties>();
+            LengthUnits.Add(new EngBox.UnitProperties(1, 0, "m"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.001, 0, "mm"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.01, 0, "cm"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.1, 0, "dm"));
+            LengthUnits.Add(new EngBox.UnitProperties(1000, 0, "km"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.3048, 0, "ft"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.0254, 0, "in"));
+            LengthUnits.Add(new EngBox.UnitProperties(0.9144, 0, "yd"));
+            LengthUnits.Add(new EngBox.UnitProperties(1609.344, 0, "mile"));
+            LengthUnits.Add(new EngBox.UnitProperties(2.54E-5, 0, "mil"));
+        }
+  }
+</code></pre>
+
+* First item is always SI unit (here meter "m")
+* First two number defines the calculation how to get SI value from unit by a linear conversion. Example [m] = 0.001*[mm] + 0
+* String value is unit abbreviation
+
+Assigning unit list to EngBoxcontrol
+<pre><code>
+LengthUnitManager _lengthUnits = new LengthUnitManager();
+engDiameter.Units = _lengthUnits.LengthUnits;
+</code></pre>
+
